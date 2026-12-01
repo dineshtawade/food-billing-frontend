@@ -1,16 +1,37 @@
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.VITE_API_URL || "https://billing-backend-one-mu.vercel.app/api";
+const TOKEN_STORAGE_KEY = "foodCenterAdminToken";
+
+function getStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_STORAGE_KEY) || "";
+  } catch {
+    return "";
+  }
+}
+
+function setStoredToken(token) {
+  try {
+    if (token) localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    else localStorage.removeItem(TOKEN_STORAGE_KEY);
+  } catch {
+    // Ignore storage access errors in restricted browsers.
+  }
+}
 
 async function request(path, options = {}) {
+  const token = getStoredToken();
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     credentials: "include",
     headers: {
       ...(options.body ? { "Content-Type": "application/json" } : {}),
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...options.headers,
     },
   });
   const data = response.status === 204 ? {} : await response.json();
   if (!response.ok) {
+    if (response.status === 401) setStoredToken("");
     const error = new Error(data.message || "Request failed. Please try again.");
     error.status = response.status;
     throw error;
@@ -22,8 +43,18 @@ const json = (method, body) => ({ method, body: JSON.stringify(body) });
 
 export const api = {
   me: () => request("/auth/me"),
-  login: (username, password) => request("/auth/login", json("POST", { username, password })),
-  logout: () => request("/auth/logout", json("POST", {})),
+  login: async (username, password) => {
+    const data = await request("/auth/login", json("POST", { username, password }));
+    if (data.token) setStoredToken(data.token);
+    return data;
+  },
+  logout: async () => {
+    try {
+      return await request("/auth/logout", json("POST", {}));
+    } finally {
+      setStoredToken("");
+    }
+  },
   getSettings: () => request("/settings"),
   saveSettings: (settings) => request("/settings", json("PATCH", settings)),
   getMenu: () => request("/menu"),
