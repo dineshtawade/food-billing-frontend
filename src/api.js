@@ -55,6 +55,14 @@ export const api = {
       setStoredToken("");
     }
   },
+  changePassword: async (currentPassword, newPassword) => {
+    const data = await request(
+      "/auth/change-password",
+      json("POST", { currentPassword, newPassword }),
+    );
+    if (data.token) setStoredToken(data.token);
+    return data;
+  },
   getSettings: () => request("/settings"),
   saveSettings: (settings) => request("/settings", json("PATCH", settings)),
   getMenu: () => request("/menu"),

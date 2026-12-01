@@ -16,7 +16,7 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; }
+html, body { margin: 0; width: 100%; max-width: 100%; overflow-x: hidden; min-height: 100vh; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: .6; cursor: not-allowed; }
@@ -36,6 +36,7 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .alert { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 13px; border-radius: 8px; font-size: 12px; line-height: 1.5; }
 .alert-error { color: #9f3933; background: #fff1ef; border: 1px solid #f5d8d4; }
 .alert-warning { color: #855d17; background: #fff8e8; border: 1px solid #f0dfb8; }
+.alert-success { color: #245c39; background: #eaf5ec; border: 1px solid #c5e1cb; }
 .alert button { border: 0; background: none; color: inherit; font-size: 11px; font-weight: 700; }
 
 .boot-screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; color: var(--muted); font-size: 13px; }
@@ -373,57 +374,424 @@ button:disabled { opacity: .6; cursor: not-allowed; }
   .sidebar-backdrop { position: fixed; inset: 0; z-index: 30; display: block; width: 100%; height: 100%; border: 0; background: #202a2070; }
   .sidebar-caption { margin-top: 28px; }
   .menu-toggle { display: grid; place-items: center; flex: 0 0 auto; }
-  .main-column { width: 100%; min-height: 100dvh; }
-  .topbar { height: 61px; flex-basis: 61px; gap: 10px; padding: 0 13px; }
-  .topbar > .brand-lockup { margin-right: auto; }
-  .brand-lockup { gap: 8px; }
-  .brand-lockup img { width: 33px; height: 33px; }
-  .topbar-right { gap: 4px; }
-  .brand-mark { width: 35px; height: 35px; }
-  .brand-lockup strong { font-size: 12px; }
+  .main-column { width: 100%; min-height: 100dvh; overflow-x: hidden; }
+  .topbar { height: 54px; flex-basis: 54px; gap: 8px; padding: 0 10px; }
+  .topbar > .brand-lockup { margin-right: auto; min-width: 0; }
+  .brand-lockup { gap: 7px; min-width: 0; }
+  .brand-lockup > div { min-width: 0; }
+  .brand-lockup img { width: 28px; height: 28px; flex: 0 0 auto; }
+  .topbar-right { gap: 5px; flex: 0 0 auto; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-lockup strong { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 120px; }
   .brand-lockup > div span { font-size: 9px; }
   .admin-chip { display: none; }
-  .topbar-logout { min-height: 35px; padding: 0 9px; font-size: 10px; }
-  .workspace { width: calc(100% - 28px); padding: 26px 0 40px; }
-  .page-heading { align-items: flex-start; margin-bottom: 21px; }
-  .page-heading > .button { align-self: center; padding: 0 10px; min-height: 37px; font-size: 10px; }
-  .page-heading h1 { font-size: 28px; }
-  .page-heading .muted { max-width: 330px; font-size: 10px; line-height: 1.5; }
-  .welcome-strip { padding: 11px; }
+  .topbar-logout { min-height: 30px; padding: 0 7px; font-size: 10px; }
+  .workspace { width: 100%; padding: 12px 10px 96px; }
+  .page-heading { align-items: flex-start; margin-bottom: 12px; gap: 10px; }
+  .page-heading .eyebrow { display: none; }
+  .page-heading > .button { align-self: center; padding: 0 10px; min-height: 34px; font-size: 10px; }
+  .page-heading h1 { font-size: 20px; margin-bottom: 2px; letter-spacing: -.6px; }
+  .page-heading .muted { max-width: 330px; font-size: 10px; line-height: 1.4; }
+  .app-footer { display: none; }
+  .welcome-strip { padding: 10px; min-height: 0; }
   .welcome-strip .button { padding: 0 9px; gap: 5px; font-size: 9px; }
   .welcome-strip p { max-width: 190px; line-height: 1.4; }
-  .stats-grid { gap: 9px; }
-  .stat-card { min-height: 129px; padding: 12px; }
-  .stat-card > strong { font-size: 18px; }
+  .stats-grid { gap: 8px; }
+  .stat-card { min-height: 106px; padding: 11px; }
+  .stat-card > strong { font-size: 17px; }
   .section-title-row h2 { font-size: 15px; }
-  .management-panel { padding: 15px; }
-  .panel-heading h2 { font-size: 15px; }
-  .panel-heading .button { min-height: 36px; padding: 0 10px; font-size: 9px; }
-  .management-toolbar { align-items: flex-start; flex-direction: column; gap: 7px; margin: 14px 0; }
-  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .customer-fields { grid-template-columns: 1fr 1fr; }
+  .management-panel { padding: 12px; }
+  .panel-heading h2 { font-size: 14px; }
+  .panel-heading .button { min-height: 33px; padding: 0 10px; font-size: 10px; }
+  .management-toolbar { align-items: stretch; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
+  .search-field { width: 100%; }
+  .menu-picker, .bill-panel { padding: 11px; }
+  .menu-toolbar { margin: 10px 0 12px; }
+  .category-pills { flex-wrap: wrap; overflow-x: visible; gap: 5px; padding-top: 8px; }
+  .category-pills button { padding: 5px 9px; font-size: 10px; }
+  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .food-card { padding: 9px; border-radius: 10px; }
+  .food-card-top { min-height: 22px; }
+  .food-emoji { font-size: 15px; }
+  .food-category { margin: 5px 0 2px; font-size: 9px; }
+  .food-card h3 { font-size: 12px; margin-bottom: 8px; line-height: 1.25; }
+  .food-options { flex-direction: column; gap: 5px; }
+  .food-options button { flex-direction: row; align-items: center; justify-content: space-between; padding: 6px 8px; }
+  .customer-fields { grid-template-columns: 1fr 1fr; gap: 8px; }
   .settings-grid { grid-template-columns: 1fr; }
+  .settings-card { padding: 14px; }
+  .receipt-modal { padding: 14px; }
+  .receipt-actions { flex-wrap: wrap; }
+  .receipt-actions .button { flex: 1 1 auto; }
   .login-page { display: block; }
-  .login-panel { width: min(480px, 100%); min-height: 100vh; padding: 35px 28px; display: flex; flex-direction: column; justify-content: center; }
-  .login-brand { margin-bottom: 32px; }
-  .login-brand img { width: 108px; height: 108px; }
+  .login-panel { width: min(480px, 100%); min-height: 100vh; padding: 28px 20px; display: flex; flex-direction: column; justify-content: center; }
+  .login-brand { margin-bottom: 24px; }
+  .login-brand img { width: 88px; height: 88px; }
   .login-art { display: none; }
 }
 @media (max-width: 390px) {
-  .workspace { width: calc(100% - 20px); }
-  .brand-lockup { gap: 8px; }
-  .topbar { padding: 0 9px; gap: 7px; }
-  .topbar-right .button { padding: 0 8px; font-size: 10px; }
-  .brand-lockup img { width: 29px; height: 29px; }
-  .page-heading h1 { font-size: 25px; }
+  .workspace { width: 100%; padding: 10px 8px 94px; }
+  .brand-lockup { gap: 6px; }
+  .topbar { padding: 0 8px; gap: 5px; }
+  .topbar-right .button { padding: 0 7px; font-size: 9px; }
+  .brand-lockup img { width: 26px; height: 26px; }
+  .brand-lockup strong { max-width: 92px; }
+  .page-heading h1 { font-size: 18px; }
   .page-heading > .button { gap: 5px; font-size: 9px; }
-  .food-card { padding: 9px; }
-  .food-options { flex-direction: column; }
-  .food-options button { flex-direction: row; align-items: center; justify-content: space-between; }
+  .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .food-card { padding: 8px; }
   .customer-fields { grid-template-columns: 1fr; }
   .cart-row { grid-template-columns: minmax(75px, 1fr) auto auto; gap: 5px; }
   .quantity-controls { gap: 4px; }
   .monthly-stat > strong { font-size: 15px; }
+}
+
+/* Mobile App Enhancements: Printer status, Mobile Cards, Bottom Nav, Segmented Billing, Password Card */
+.printer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e6de;
+  background: #f8faf6;
+  color: #4b5248;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.printer-pill.connected {
+  border-color: #b7dcc0;
+  background: #eaf6ed;
+  color: #26643a;
+}
+.printer-pill.connecting {
+  border-color: #ecd9a4;
+  background: #fff8e6;
+  color: #856117;
+}
+.printer-pill.disconnected {
+  border-color: #f0d8d5;
+  background: #fff4f2;
+  color: #9e433a;
+}
+.printer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b54d43;
+  flex: 0 0 auto;
+}
+.connected .printer-dot {
+  background: #3aa15d;
+  box-shadow: 0 0 0 3px #3aa15d26;
+}
+.connecting .printer-dot {
+  background: #d89b28;
+}
+
+.printer-inline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid #e2e6de;
+  background: #f7f9f5;
+  color: #4e564c;
+  font-size: 10px;
+  font-weight: 700;
+}
+.printer-inline-chip.connected {
+  border-color: #b7dcc0;
+  background: #eaf6ed;
+  color: #245f38;
+}
+.printer-inline-chip.disconnected {
+  border-color: #f0d8d5;
+  background: #fff4f2;
+  color: #9e433a;
+}
+
+.qty-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  margin-left: 5px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-style: normal;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.mobile-billing-tabs {
+  display: none;
+}
+.mobile-cart-bar {
+  display: none;
+}
+.mobile-bottom-nav {
+  display: none;
+}
+.mobile-card-list {
+  display: none;
+}
+
+.settings-stack {
+  display: grid;
+  gap: 16px;
+}
+.password-card {
+  width: 100%;
+}
+.password-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.printer-control-box {
+  display: grid;
+  gap: 10px;
+}
+.printer-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #e7ebe3;
+  background: #fafbf8;
+}
+.printer-status-banner.connected {
+  border-color: #bfe0c6;
+  background: #eff8f1;
+}
+.printer-status-banner.disconnected {
+  border-color: #f2dad6;
+  background: #fff6f5;
+}
+.printer-status-banner > div {
+  display: grid;
+  gap: 2px;
+}
+.printer-status-banner strong {
+  font-size: 11px;
+  color: #2b312a;
+}
+.printer-status-banner small {
+  font-size: 10px;
+  color: #6c7269;
+  line-height: 1.4;
+}
+.printer-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.printer-buttons .button {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .mobile-billing-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    background: #ebeee7;
+    border-radius: 10px;
+  }
+  .mobile-billing-tabs button {
+    min-height: 36px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #5b6258;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .mobile-billing-tabs button.active {
+    background: #fff;
+    color: var(--green);
+    box-shadow: 0 2px 8px #1f281f12;
+  }
+  .billing-layout.mobile-view-menu .bill-panel {
+    display: none;
+  }
+  .billing-layout.mobile-view-bill .menu-picker {
+    display: none;
+  }
+  .mobile-cart-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    z-index: 16;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid #d5e4d6;
+    border-radius: 12px;
+    background: #fffffff2;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 28px #1e2a1e21;
+  }
+  .mobile-cart-bar > div {
+    display: grid;
+    gap: 1px;
+  }
+  .mobile-cart-bar strong {
+    font-size: 12px;
+    color: #243125;
+  }
+  .mobile-cart-bar small {
+    font-size: 10px;
+    color: #6b766b;
+  }
+  .mobile-cart-bar .button {
+    min-height: 36px;
+    padding: 0 13px;
+    font-size: 11px;
+  }
+  .password-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-only-table {
+    display: none;
+  }
+  .mobile-card-list {
+    display: grid;
+    gap: 9px;
+  }
+  .mobile-item-card {
+    display: grid;
+    gap: 9px;
+    padding: 11px;
+    border: 1px solid #e9ece5;
+    border-radius: 10px;
+    background: #fcfdfb;
+  }
+  .mobile-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mobile-card-title {
+    min-width: 0;
+    display: grid;
+    gap: 2px;
+  }
+  .mobile-card-title strong {
+    font-size: 12px;
+    color: #292e28;
+    overflow-wrap: anywhere;
+  }
+  .mobile-card-title small {
+    font-size: 10px;
+    color: #7e847c;
+  }
+  .mobile-order-amount {
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+  .mobile-order-amount strong {
+    font-family: var(--display);
+    font-size: 14px;
+    color: #2a5d37;
+  }
+  .mobile-order-meta {
+    display: flex;
+    justify-content: space-between;
+    color: #82887f;
+    font-size: 10px;
+  }
+  .mobile-card-prices {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .price-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border: 1px solid #e8ebe4;
+    border-radius: 7px;
+    background: #fff;
+  }
+  .price-chip small {
+    font-size: 9px;
+    color: #7d837a;
+  }
+  .price-chip strong {
+    font-size: 11px;
+    color: #2f643c;
+  }
+  .mobile-card-actions {
+    display: flex;
+    gap: 7px;
+  }
+  .mobile-card-actions .button {
+    flex: 1;
+    min-height: 33px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 18;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid #e4e7e0;
+    background: #fffffff5;
+    backdrop-filter: blur(12px);
+  }
+  .mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #747b71;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px;
+  }
+  .mobile-nav-item.active {
+    color: var(--green);
+    background: #edf5ec;
+  }
+  .mobile-nav-icon {
+    font-size: 15px;
+    line-height: 1;
+  }
 }
 
 @page { margin: 0; size: auto; }
